@@ -21,6 +21,10 @@ Quando habilitado, o formulário prepara a mensagem com os dados informados e ab
 
 Defina `SITE_URL` com a origem HTTPS na publicação para gerar a URL absoluta da imagem de compartilhamento.
 
+## Deploy na Hostinger
+
+Use `npm run build` como comando de build no hPanel. O script roda o Next.js com Webpack para compatibilidade com a glibc do ambiente de build da Hostinger. O preset continua sendo Next.js e a configuração é carregada de `next.config.mjs`.
+
 ## Verificação
 
 ```bash
