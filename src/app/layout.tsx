@@ -25,6 +25,21 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MDMQSGBB" />
+        <script
+          id="gtm-init"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag() {
+                window.dataLayer.push(arguments);
+              }
+              gtag("js", new Date());
+            `,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
