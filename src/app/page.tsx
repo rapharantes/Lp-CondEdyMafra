@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import Gallery, { type GalleryImage } from "./components/Gallery";
 import Navigation from "./components/Navigation";
 import VisitForm from "./components/VisitForm";
@@ -278,6 +279,7 @@ export default function Home() {
           </a>
         </div>
       </footer>
+      <FloatingWhatsApp number={whatsappNumber} />
     </>
   );
 }

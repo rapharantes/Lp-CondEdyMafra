@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type FormEvent } from "react";
+import { getWhatsAppUrl } from "../whatsapp";
 
 type VisitFormProps = {
   whatsappNumber?: string;
@@ -10,12 +11,11 @@ export default function VisitForm({ whatsappNumber }: VisitFormProps) {
   const id = useId();
   const headingId = id + "-titulo";
   const noteId = id + "-aviso";
-  const destination = (whatsappNumber ?? "").replace(/\D/g, "");
-  const canContact = /^55[1-9]\d[2-9]\d{7,8}$/.test(destination);
+  const whatsappUrl = getWhatsAppUrl(whatsappNumber);
 
   function openWhatsApp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canContact) return;
+    if (!whatsappUrl) return;
 
     const form = event.currentTarget;
     const name = form.elements.namedItem(id + "-nome") as HTMLInputElement;
@@ -46,12 +46,12 @@ export default function VisitForm({ whatsappNumber }: VisitFormProps) {
       "WhatsApp: +55" + nationalPhone,
     ].join("\n");
 
-    const url = new URL("/" + destination, "https://wa.me");
+    const url = new URL(whatsappUrl);
     url.searchParams.set("text", message);
     window.location.assign(url.href);
   }
 
-  if (!canContact) {
+  if (!whatsappUrl) {
     return (
       <section className="visit-form visit-form-unavailable" aria-labelledby={headingId}>
         <h2 className="visit-form-title" id={headingId}>Conheça em detalhes</h2>
@@ -67,7 +67,7 @@ export default function VisitForm({ whatsappNumber }: VisitFormProps) {
   return (
     <form
       className="visit-form"
-      action={"https://wa.me/" + destination}
+      action={whatsappUrl.href}
       onSubmit={openWhatsApp}
       aria-labelledby={headingId}
       aria-describedby={noteId}
