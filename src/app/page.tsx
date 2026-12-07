@@ -274,9 +274,15 @@ export default function Home() {
               <Image src="/images/logo-insight.png" alt="Insight Inteligência Imobiliária" width={274} height={111} />
             </div>
           </div>
-          <a className="footer-privacy" href="https://vianorteloteamentos.com.br/politica-de-privacidade/" target="_blank" rel="noreferrer">
-            Política de privacidade da realizadora
-          </a>
+          <div className="footer-meta">
+            <a className="footer-privacy" href="https://vianorteloteamentos.com.br/politica-de-privacidade/" target="_blank" rel="noreferrer">
+              Política de privacidade da realizadora
+            </a>
+            <a className="footer-credit" href="https://www.tagdigitalbr.com.br/" target="_blank" rel="noopener noreferrer">
+              <span>Desenvolvido por TAG Digital</span>
+              <Image src="/images/tag-logo.webp" alt="" width={480} height={171} />
+            </a>
+          </div>
         </div>
       </footer>
       <FloatingWhatsApp number={whatsappNumber} />
