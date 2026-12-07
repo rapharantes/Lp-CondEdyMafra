@@ -2,6 +2,7 @@ import Image from "next/image";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import Gallery, { type GalleryImage } from "./components/Gallery";
 import Navigation from "./components/Navigation";
+import ProjectVideo from "./components/ProjectVideo";
 import VisitForm from "./components/VisitForm";
 
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "5531996203838";
@@ -108,6 +109,14 @@ export default function Home() {
                 sizes="(max-width: 800px) 92vw, 52vw"
               />
             </figure>
+          </div>
+        </section>
+
+
+        <section className="section project-video" id="video" aria-labelledby="video-title">
+          <div className="shell">
+            <h2 id="video-title">Conheça o Edy Mafra <em>em vídeo.</em></h2>
+            <ProjectVideo />
           </div>
         </section>
 

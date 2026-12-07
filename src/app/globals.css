@@ -301,6 +301,26 @@ h2 em, h1 em { color: var(--accent, var(--bronze)); font-weight: inherit; }
 .feature-list li { position: relative; padding: 0.65rem 0 0.65rem 1.3rem; border-bottom: 1px solid var(--line-light); font-size: 0.87rem; font-weight: 600; }
 .feature-list li::before { position: absolute; left: 0.12rem; top: 1.05rem; content: ""; width: 5px; height: 5px; background: var(--bronze); transform: rotate(45deg); }
 
+.project-video {
+  --accent: var(--gold);
+  --focus: var(--gold);
+  background: var(--black);
+  color: var(--paper);
+}
+
+.project-video h2 { margin-bottom: clamp(22px, 3vw, 38px); }
+
+.project-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70svh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #070605;
+  border: 1px solid var(--line-dark);
+}
+
 .amenities { background: var(--sand); }
 
 .section-heading { margin-bottom: clamp(26px, 4vw, 54px); }
