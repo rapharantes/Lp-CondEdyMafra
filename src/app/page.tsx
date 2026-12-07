@@ -4,6 +4,7 @@ import Gallery, { type GalleryImage } from "./components/Gallery";
 import Navigation from "./components/Navigation";
 import ProjectVideo from "./components/ProjectVideo";
 import VisitForm from "./components/VisitForm";
+import { siteDescription, siteName, siteTitle, siteUrl } from "./site";
 
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "5531996203838";
 const bookUrl = "/book-edy-mafra.pdf";
@@ -53,9 +54,52 @@ const distances = [
 
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=-19.59916%2C-43.91452";
 
+const websiteId = new URL("#site", siteUrl).href;
+const pageId = new URL("#pagina", siteUrl).href;
+const placeId = new URL("#empreendimento", siteUrl).href;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteUrl.href,
+      name: siteName,
+      inLanguage: "pt-BR",
+    },
+    {
+      "@type": "WebPage",
+      "@id": pageId,
+      url: siteUrl.href,
+      name: siteTitle,
+      description: siteDescription,
+      inLanguage: "pt-BR",
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": placeId },
+    },
+    {
+      "@type": "Place",
+      "@id": placeId,
+      name: siteName,
+      image: new URL("/images/hero-portaria.webp", siteUrl).href,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lagoa Santa",
+        addressRegion: "MG",
+        addressCountry: "BR",
+      },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
       <Navigation />
       <main id="conteudo">
@@ -72,8 +116,10 @@ export default function Home() {
           </picture>
           <div className="shell hero-inner">
             <div className="hero-copy">
-              <p className="eyebrow">Condomínio Edy Mafra <span aria-hidden="true">·</span> Lagoa Santa, MG</p>
-              <h1 id="hero-title">Viva o que <em>realmente importa.</em></h1>
+              <h1 id="hero-title">
+                <span className="eyebrow">{siteName} <span aria-hidden="true">·</span> Lagoa Santa, MG</span>
+                Viva o que <em>realmente importa.</em>
+              </h1>
               <p>Lotes planos a partir de 500 m² em um condomínio fechado, com lazer, natureza e espaço para sua família.</p>
               <a className="text-link hero-link" href="#empreendimento">
                 Conheça o empreendimento <span aria-hidden="true">↓</span>
@@ -91,7 +137,8 @@ export default function Home() {
               <p className="eyebrow">O empreendimento</p>
               <h2 id="concept-title">Mais espaço para viver <em>no seu ritmo.</em></h2>
               <p>
-                No Edy Mafra, lotes planos a partir de 500 m² dão espaço para construir a casa que você imagina.
+                O Edy Mafra é um condomínio fechado de lotes residenciais em Lagoa Santa, Minas Gerais.
+                Os lotes planos a partir de 500 m² dão espaço para construir a casa que você imagina.
                 A arquitetura contemporânea e o paisagismo integram os ambientes de lazer aos caminhos do condomínio.
               </p>
               <ul className="feature-list">

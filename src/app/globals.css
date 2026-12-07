@@ -236,7 +236,7 @@ h2 em, h1 em { color: var(--accent, var(--bronze)); font-weight: inherit; }
 }
 
 .hero-copy { grid-area: copy; }
-.hero-copy .eyebrow { margin-bottom: 1rem; }
+.hero-copy .eyebrow { display: block; margin-bottom: 1rem; font-family: var(--font-body); }
 
 .hero h1 {
   font-size: clamp(3.5rem, 6.2vw, 6.4rem);

@@ -1,24 +1,38 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { siteDescription, siteName, siteTitle, siteUrl } from "./site";
 
-const title = "Condomínio Edy Mafra | Lotes em Lagoa Santa";
-const description =
-  "Conheça o Condomínio Edy Mafra em Lagoa Santa. Lotes a partir de 500 m², espaços de lazer e financiamento próprio em até 156 vezes.";
+const shareDescription =
+  "Lotes em condomínio fechado, com lazer e áreas verdes. Conheça o empreendimento e agende uma visita.";
+
+const shareImage = {
+  url: "/images/edy-mafra-compartilhamento.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Portaria e logomarca do Condomínio Edy Mafra em Lagoa Santa, MG",
+};
 
 export const metadata: Metadata = {
-  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
-  title,
-  description,
+  metadataBase: siteUrl,
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: siteUrl.href },
   icons: { icon: "/images/favicon.png" },
   openGraph: {
-    title,
-    description,
-    siteName: "Condomínio Edy Mafra",
+    title: siteTitle,
+    description: shareDescription,
+    url: siteUrl.href,
+    siteName,
     locale: "pt_BR",
     type: "website",
-    images: process.env.SITE_URL
-      ? [{ url: "/images/hero-portaria.webp", alt: "Perspectiva ilustrada da portaria do Condomínio Edy Mafra" }]
-      : undefined,
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: shareDescription,
+    images: [{ url: shareImage.url, alt: shareImage.alt }],
   },
 };
 

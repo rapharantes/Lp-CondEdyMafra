@@ -19,7 +19,7 @@ A página usa o mesmo WhatsApp comercial do Park Vivar, conforme solicitado. Par
 
 Quando habilitado, o formulário prepara a mensagem com os dados informados e abre a conversa no WhatsApp. O visitante confirma o envio no WhatsApp. Os dados entram na mensagem do WhatsApp após o visitante preencher e acionar o formulário.
 
-Defina `SITE_URL` com a origem HTTPS na publicação para gerar a URL absoluta da imagem de compartilhamento.
+A página usa `https://edymafracondominio.com.br/` como URL canônica para busca e compartilhamento. Se o domínio mudar, atualize `SITE_URL` e o redirecionamento do endereço com `www` em `next.config.mjs`.
 
 ## Deploy na Hostinger
 
