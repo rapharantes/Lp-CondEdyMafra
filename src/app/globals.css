@@ -424,9 +424,8 @@ h2 em, h1 em { color: var(--accent, var(--bronze)); font-weight: inherit; }
   margin-inline-end: max(0px, calc(var(--whatsapp-size) + var(--whatsapp-offset) + env(safe-area-inset-right) + 10px - var(--gutter)));
 }
 .footer-privacy, .footer-credit { color: var(--light-muted); font-size: 0.73rem; }
-.footer-credit { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; }
+.footer-credit { text-decoration: none; }
 .footer-credit:hover { color: var(--gold); }
-.footer-credit img { width: auto; height: 1.625rem; }
 
 .floating-whatsapp {
   position: fixed;

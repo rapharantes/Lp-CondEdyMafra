@@ -334,9 +334,8 @@ export default function Home() {
             <a className="footer-privacy" href="https://vianorteloteamentos.com.br/politica-de-privacidade/" target="_blank" rel="noreferrer">
               Política de privacidade da realizadora
             </a>
-            <a className="footer-credit" href="https://www.tagdigitalbr.com.br/" target="_blank" rel="noopener noreferrer">
-              <span>Desenvolvido por TAG Digital</span>
-              <Image src="/images/tag-logo.webp" alt="" width={480} height={171} />
+            <a className="footer-credit" href="https://wa.me/5531982416842" target="_blank" rel="noopener noreferrer">
+              Desenvolvido por CID Marketing Digital
             </a>
           </div>
         </div>
