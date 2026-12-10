@@ -52,8 +52,6 @@ const distances = [
   { time: "25 min", place: "Aeroporto de Confins" },
 ];
 
-const mapUrl = "https://www.google.com/maps/search/?api=1&query=-19.59916%2C-43.91452";
-
 const websiteId = new URL("#site", siteUrl).href;
 const pageId = new URL("#pagina", siteUrl).href;
 const placeId = new URL("#empreendimento", siteUrl).href;
@@ -298,9 +296,6 @@ export default function Home() {
                   <div key={place}><dt>{place}</dt><dd>{time}</dd></div>
                 ))}
               </dl>
-              <a className="button button-outline" href={mapUrl} target="_blank" rel="noreferrer">
-                Ver localização aproximada no mapa <span aria-hidden="true">↗</span>
-              </a>
             </div>
           </div>
         </section>
